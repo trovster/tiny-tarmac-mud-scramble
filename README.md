@@ -14,7 +14,7 @@ One of the Tiny Tarmac **Flat Out** games, after [Kerb Appeal](https://games.tro
 
 ## How to play
 
-Finish in the top three to open the next track. **Mud fills the boost gauge**, and holding Boost empties it. Mud also sticks to the car, and water washes it off. Dirt is slippery: turn in early, and let the tail come round.
+Finish in the top three to open the next track. **Mud fills the boost gauge**, and holding Boost empties it. Mud also sticks to the car, which leaves muddy tracks on its way out, and water washes it off. Dirt is slippery: turn in early, and let the tail come round.
 
 **Take the joker lap once.** It's a longer way round, on the side with the yellow board, and any lap will do. Miss it, and you're last, wherever you finished.
 

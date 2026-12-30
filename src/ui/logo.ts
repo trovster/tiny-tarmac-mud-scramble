@@ -28,9 +28,7 @@ export const ICON = `
     <path fill="#6b4726" d="${MUD}"/>
   </g>
   <g fill="#6b4726" stroke="#1d1e23" stroke-width="5">${CLODS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
-/** Mud up the plate, from the bottom corners, and what flew off it. */
-const SPLASH = `<g fill="#6b4726"><path d="M182 516l8-52q14 2 16 16 10-14 20 0 6 16 18 14 14-6 22 4 20 4 26 18zM793 516l11-62q-12 6-13 20-12-6-17 8-6 12-18 10-12 0-16 10-10 2-14 14z"/><circle cx="246" cy="470" r="6"/><circle cx="782" cy="446" r="5"/></g>`
-/** The title lockup: Tiny Tarmac's road-sign slabs with the Flat Out flag, and a plate for the game's name with mud up it. */
+/** The title lockup: Tiny Tarmac's road-sign slabs with the Flat Out flag, and a plate for the game's name. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" aria-label="Tiny Tarmac: Mud Scramble">
   <g transform="rotate(-3 500 300)">
     <g fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"><path d="M78 66h432l-22 146H56zM52 200h922l-34 224H18z"/><g transform="translate(562 26)"><path d="${cloth(0, 1, 0, 1)}"/><path d="${POLE}" stroke-width="50" stroke-linecap="round"/></g><path d="M196 414h610l-14 102H182z"/></g>
@@ -42,8 +40,7 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" ar
       <text x="58" y="364" font-size="216" fill="#fff" textLength="872" lengthAdjust="spacingAndGlyphs">TARMAC</text>
     </g>
     <g transform="translate(562 26)">${FLAG}</g>
-    <path fill="#a8dc5a" d="M196 416h610l-14 100H182z"/>${SPLASH}
-    <path fill="none" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
+    <path fill="#a8dc5a" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
     <text x="494" y="497" text-anchor="middle" ${FONT} font-size="90" fill="#26272d" textLength="540" lengthAdjust="spacingAndGlyphs">MUD SCRAMBLE</text>
     <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Six into one corner won’t go.</text>
   </g></svg>`

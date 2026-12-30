@@ -6,7 +6,7 @@ import { CarModel, vehicleMood } from '../cars'
 import { open, UI } from '../ui/UI'
 import { Chase } from './Camera'
 import { CARS } from './Car'
-import { headlights, Puffs, Rain, SkidMarks } from './Effects'
+import { headlights, MudTracks, Puffs, Rain, SkidMarks } from './Effects'
 import { Input } from './Input'
 import { Light } from './Mood'
 import { Race, starsFor } from './Race'
@@ -38,6 +38,8 @@ export class Game {
   private cars: CarModel[] = []
   private beams = headlights(6)
   private skids = new SkidMarks()
+  /** Only yours, so you can see where you've been. */
+  private tracks = new MudTracks()
   private puffs = new Puffs()
   private rain = new Rain()
   private haptics: Haptics
@@ -65,7 +67,7 @@ export class Game {
     this.canvas = canvas
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.light = new Light(this.scene, this.renderer)
-    this.scene.add(this.beams, this.skids.mesh, this.puffs.mesh, this.rain.mesh)
+    this.scene.add(this.beams, this.tracks.mesh, this.skids.mesh, this.puffs.mesh, this.rain.mesh)
     this.ui = new UI(parent, this.input, {
       start: () => this.start(), next: () => { this.ui.advance(); this.start() }, resume: () => this.pause(), restart: () => this.start(), menu: () => this.title(),
       pause: () => this.pause(), mute: () => this.mute(), garage: () => this.garage(), turn: by => { this.showroom!.angle += by },
@@ -138,7 +140,7 @@ export class Game {
     this.cars.forEach(c => { c.root.removeFromParent(); c.dispose() })
     this.cars = race.racers.map(r => new CarModel(r.car.def, r.colour, r.number))
     this.scene.add(...this.cars.map(c => c.root))
-    this.skids.clear(); this.ui.load(race)
+    this.skids.clear(); this.tracks.clear(); this.ui.load(race)
     this.accumulator = 0; this.ending = 0; this.lamps = -1; this.lap = 1; this.full = false; this.wrong = 0; this.jokered = this.missed = false; this.on = []; this.last = performance.now()
     this.input.clear()
   }
@@ -195,7 +197,7 @@ export class Game {
     while (this.accumulator >= STEP) { this.input.update(STEP); race.step(STEP, this.input); this.accumulator -= STEP }
 
     race.racers.forEach((r, i) => {
-      this.cars[i].update(r.car, dt, this.time); this.skids.update(r.car, i); this.knocks(r.car, !i && this.mode === 'playing'); this.smoke(r.car, i, dt)
+      this.cars[i].update(r.car, dt, this.time); this.skids.update(r.car, i); if (!i) this.tracks.update(r.car, dt); this.knocks(r.car, !i && this.mode === 'playing'); this.smoke(r.car, i, dt)
     })
     if (this.beams.visible) this.beams.place(race.racers.map(r => r.car))
     this.puffs.update(dt)

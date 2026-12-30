@@ -38,6 +38,50 @@ export class SkidMarks {
   clear() { this.positions.fill(0); this.trails.clear(); this.mesh.geometry.attributes.position.needsUpdate = true }
 }
 
+/** What your car carries out of a mud patch on its tyres: two muddy tracks that wear off as it goes. */
+const PRINTS = 1600, WEARS = 85, WIDE = 0.3
+export class MudTracks {
+  readonly mesh: Mesh<BufferGeometry, MeshLambertMaterial>
+  private positions = new Float32Array(PRINTS * 12)
+  private colours = new Float32Array(PRINTS * 16)
+  private next = 0
+  private trails: ({ x: number; z: number; sx: number; sz: number; alpha: number } | undefined)[] = []
+  /** How much mud is left on the tyres, 0 to 1. */
+  private load = 0
+  private onDirt = new Color(0x4a2e16)
+  private onTarmac = new Color(0x7d5230)
+  constructor() {
+    const g = new BufferGeometry(), index: number[] = [], up = new Float32Array(PRINTS * 12)
+    for (let i = 0; i < PRINTS; i++) index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3)
+    for (let i = 1; i < up.length; i += 3) up[i] = 1
+    g.setIndex(index); g.setAttribute('position', new BufferAttribute(this.positions, 3)); g.setAttribute('normal', new BufferAttribute(up, 3)); g.setAttribute('color', new BufferAttribute(this.colours, 4))
+    this.mesh = new Mesh(g, new MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: DoubleSide }))
+    this.mesh.frustumCulled = false; this.mesh.receiveShadow = true; this.mesh.renderOrder = 3 // over the pools of light, which would wash it out
+  }
+  update(c: Car, dt: number) {
+    if (c.on === 'mud') { this.load = 1; this.trails = []; return } // nothing shows in the mud itself
+    if (c.on === 'water') this.load = 0
+    this.load = Math.max(0, this.load - Math.abs(c.v) * dt / WEARS)
+    if (!this.load) { this.trails = []; return }
+    const { r, g, b } = c.track.ground(c.s) === 'tarmac' ? this.onTarmac : this.onDirt, alpha = 0.9 * Math.min(1, this.load * 1.6)
+    for (const [k, side] of [[0, -0.92], [1, 0.92]]) {
+      const x = c.x - Math.sin(c.yaw) * 1.4 - Math.cos(c.yaw) * side, z = c.z - Math.cos(c.yaw) * 1.4 + Math.sin(c.yaw) * side, y = 0.08, last = this.trails[k]
+      if (!last) { this.trails[k] = { x, z, sx: 0, sz: 0, alpha }; continue }
+      const dx = x - last.x, dz = z - last.z, d = Math.hypot(dx, dz)
+      if (d < 0.4) continue
+      const sx = -dz / d * WIDE, sz = dx / d * WIDE, px = last.sx || sx, pz = last.sz || sz
+      if (d < 4) {
+        this.positions.set([last.x - px, y, last.z - pz, last.x + px, y, last.z + pz, x + sx, y, z + sz, x - sx, y, z - sz], this.next * 12)
+        this.colours.set([r, g, b, last.alpha, r, g, b, last.alpha, r, g, b, alpha, r, g, b, alpha], this.next * 16)
+        this.next = (this.next + 1) % PRINTS
+        this.mesh.geometry.attributes.position.needsUpdate = this.mesh.geometry.attributes.color.needsUpdate = true
+      }
+      this.trails[k] = { x, z, sx, sz, alpha }
+    }
+  }
+  clear() { this.positions.fill(0); this.trails = []; this.load = 0; this.mesh.geometry.attributes.position.needsUpdate = true }
+}
+
 /** Rain, in a box that stays over whatever the camera is looking at. */
 const DROPS = 700, BOX = 70, FALL = 46
 export class Rain {
