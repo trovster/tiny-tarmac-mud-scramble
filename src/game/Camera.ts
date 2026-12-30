@@ -19,6 +19,8 @@ export class Chase {
   private away = LOW
   private lead = 0
   private jolt = 0
+  /** 1 on the grid, falling to 0 as the car leaves it, once a race. */
+  private grid = 0
   private aspect = 1
   resize(width: number, height: number) { this.aspect = width / height; this.camera.aspect = this.aspect; this.camera.updateProjectionMatrix() }
   shake(amount: number) { this.jolt = Math.min(1, Math.max(this.jolt, amount)) }
@@ -30,7 +32,11 @@ export class Chase {
     const deep = this.away * VIEW, wide = deep * this.aspect, sin = Math.sin(this.yaw), cos = Math.cos(this.yaw)
     this.reach = Math.hypot(deep * 1.25, wide) / 2 + 8
     const lead = this.lead - deep * this.lower, side = wide * this.aside
-    this.focus.set(c.x + sin * lead + cos * side, 0, c.z + cos * lead - sin * side)
+    // A tall picture starts on the middle of the road, to fit all six cars in, and moves over to its own once they're off.
+    const gone = c.track.gap(-8, c.s)
+    this.grid = Math.min(snap ? 1 : this.grid, gone < 0 ? 0 : Math.max(0, 1 - Math.max(0, gone - 8) / 60))
+    const over = this.aspect < 1 && !this.lower ? -c.d * 0.85 * this.grid : 0
+    this.focus.set(c.x + sin * lead + cos * (side - over), 0, c.z + cos * lead - sin * (side - over))
     this.jolt *= Math.exp(-5 * dt)
     const t = performance.now() / 1000, sx = Math.sin(t * 61) * this.jolt * 0.5, sz = Math.cos(t * 47) * this.jolt * 0.5
     const back = Math.sin(TILT) * this.away
