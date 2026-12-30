@@ -21,8 +21,10 @@ function turntable() {
 function workshop() {
   const b = new Batch(), wall = -7.4, tyres = (x: number, z: number, n: number) => { for (let i = 0; i < n; i++) b.cylinder(i % 3 === 1 ? CREAM : 0x2b2c33, 0.62, 0.42, { x, y: -0.4 + i * 0.44, z, ry: i }, 14).cylinder(0x17181c, 0.34, 0.03, { x, y: 0.02 + i * 0.44, z }, 10) }
   const cone = (x: number, z: number) => b.box(LIME, 0.8, 0.08, 0.8, { x, y: -0.4, z }).cone(LIME, 0.3, 0.95, { x, y: -0.34, z }, 12).cylinder(0xffffff, 0.2, 0.2, { x, y: 0, z }, 12, 0.14)
-  b.box(0x1a4638, 90, 0.1, 60, { y: -0.5 })
-  for (let x = -40; x <= 40; x += 8) b.box(0x235a49, 0.16, 0.02, 60, { x, y: -0.41 })
+  for (let z = -28; z < 26; z += 4) { // in short pieces, because a tall screen puts the camera over it, and some graphics cards make a mess of a triangle that goes behind them
+    b.box(0x1a4638, 90, 0.1, 4, { y: -0.5, z })
+    for (let x = -40; x <= 40; x += 8) b.box(0x235a49, 0.16, 0.02, 4, { x, y: -0.41, z })
+  }
   b.box(0x17483a, 90, 40, 0.6, { y: -0.5, z: wall })
   for (let x = -44; x < 45; x += 4) b.box(0x1c5243, 0.3, 40, 0.2, { x, y: -0.5, z: wall + 0.35 })
   for (let i = 0; i < 88; i++) for (const row of [0, 1]) b.box((i + row) % 2 ? INK : CREAM, 0.6, 0.6, 0.1, { x: (i - 44) * 0.6, y: 5 + row * 0.6, z: wall + 0.48 }) // a chequered frieze

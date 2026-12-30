@@ -131,8 +131,8 @@ export class Game {
       this.venue = this.site.venue ?? finish(this.site.work); this.site = undefined
       this.scene.add(this.venue.root)
       const m = this.light.set(def.light)
-      this.venue.mood(m.leaves, m.glow)
-      this.beams.visible = m.glow > 0.4; this.beams.material.opacity = m.glow ** 2; this.rain.mesh.visible = def.light === 'rain'
+      this.venue.mood(def.place === 'forest' ? 0x86a05c : m.leaves, m.glow)
+      this.beams.visible = m.glow > 0.4; this.beams.material.opacity = m.glow ** 2 * 0.3; this.rain.mesh.visible = def.light === 'rain'
     }
     vehicleMood(this.light.current.glow)
     this.cars.forEach(c => { c.root.removeFromParent(); c.dispose() })
@@ -267,7 +267,7 @@ export class Game {
         if (Math.random() < dt * 46 * pace) this.puffs.add(x, 0.3, z, c.on === 'mud' ? [0x4d3119, 0x6b4726][Math.floor(Math.random() * 2)] : 0xd8ecf2, 0.16 + Math.random() * 0.24, 0.6, -fx * 4 - fz * side * 4 + (Math.random() - 0.5) * 3, 3.5 + Math.random() * 3, -fz * 4 + fx * side * 4 + (Math.random() - 0.5) * 3, 13)
       } else if (Math.random() < dt * (wet ? 9 : 17) * (pace + c.slide)) { // dust hangs about; wet earth doesn't
         if (wet) this.puffs.add(x, 0.2, z, 0x6b4c30, 0.12 + Math.random() * 0.16, 0.5, -fx * 4, 3, -fz * 4, 12)
-        else this.puffs.add(x, 0.3, z, new Color(earth).lerp(WARM, 0.25 + Math.random() * 0.25).getHex(), 0.35 + Math.random() * 0.6 * (0.5 + c.slide), 0.85, fx * c.v * 0.12, 0.8, fz * c.v * 0.12)
+        else this.puffs.add(x, 0.3, z, new Color(earth).lerp(WARM, 0.08 + Math.random() * 0.22).getHex(), 0.35 + Math.random() * 0.6 * (0.5 + c.slide), 0.85, fx * c.v * 0.12, 0.8, fz * c.v * 0.12)
       }
     }
     if (c.boosting && Math.random() < dt * 40) this.puffs.add(c.x - fx * 3, 0.5, c.z - fz * 3, Math.random() < 0.5 ? 0xffb35a : 0xfff0d0, 0.28, 0.35, 0, 0.5, 0)

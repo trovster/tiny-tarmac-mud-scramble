@@ -57,7 +57,7 @@ export class Venue {
     this.glassMaterial.emissive.set(0xffc877).multiplyScalar(light)
     if (light < 0.4 || this.pools) return
     const m = new Matrix4()
-    this.pools = new InstancedMesh(new PlaneGeometry(30, 30).rotateX(-Math.PI / 2), glow(128, 128, 0xffd9a0, (u, v) => 0.62 * light * Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2) ** 1.5), this.lamps.length)
+    this.pools = new InstancedMesh(new PlaneGeometry(30, 30).rotateX(-Math.PI / 2), glow(128, 128, 0xffd9a0, (u, v) => 0.05 * light * Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2) ** 1.5), this.lamps.length)
     this.lamps.forEach((l, i) => this.pools!.setMatrixAt(i, m.makeTranslation(l.x, 0.14, l.z)))
     this.pools.frustumCulled = false; this.root.add(this.pools)
   }
@@ -95,9 +95,9 @@ export class Venue {
       if (loose) { // ruts where everybody drives, and a ridge of loose stuff along the edges
         for (const o of [-0.95, 0.95]) { strip(shade(earth, 0.74), o, 0.42, Y.road + 0.01); strip(shade(earth, 0.62), o, 0.16, Y.road + 0.012) }
         for (let k = i; k < j; k += 2) for (const s of [-1, 1]) {
-          if (shared(k, s * half(k % n))) continue
+          if (rand() < 0.4 || shared(k, s * half(k % n))) continue
           const [[x, z]] = this.side(t, k, k, s * (half(k % n) + 0.15 + rand() * 0.5))
-          solid.at(x, z).blob(shade(earth, 0.8 + rand() * 0.3), 0.32 + rand() * 0.4, { y: 0.02, sy: 0.45, ry: rand() * 6 }, 0)
+          solid.at(x, z).blob(shade(earth, 0.8 + rand() * 0.3), 0.2 + rand() * 0.5, { y: 0.02, sy: 0.4, ry: rand() * 6 }, 0)
         }
         for (let k = 0; k < 5; k++) { const [[x, z]] = this.side(t, i, i, (rand() - 0.5) * wide); ground.at(x + rand() * 6 - 3, z + rand() * 6 - 3).disc(shade(earth, rand() < 0.5 ? 1.25 : 0.7), 0.1 + rand() * 0.16, 0, 0, Y.road + low + 0.013, 5) }
         b.offset = undefined
@@ -112,8 +112,8 @@ export class Venue {
       const k = i % n, m = (i + 1) % n
       if (dirt(k) === dirt(m)) continue
       const way = dirt(k) ? 1 : -1, b = ground.at(points[k].x, points[k].z); b.offset = undefined
-      for (let e = 0; e < 26; e++) {
-        const w = 0.3 + rand() * 1.1, near = rand() < 0.6, o = near ? (rand() - 0.5) * 2 * (half(k) - w) : line.offset[k] + (rand() < 0.5 ? -0.95 : 0.95) + (rand() - 0.5) * 0.5, l = near ? 1 + Math.floor(rand() * 3) : 3 + Math.floor(rand() * (way > 0 ? 16 : 5)), a = way > 0 ? i : i + 1 - l
+      for (let e = 0; e < 46; e++) {
+        const near = rand() < 0.62, w = near ? 0.5 + rand() * 1.2 : 0.12 + rand() * 0.4, o = near ? (rand() - 0.5) * 2 * (half(k) - w) : line.offset[k] + (rand() < 0.5 ? -0.95 : 0.95) + (rand() - 0.5) * 0.5, l = near ? 1 + Math.floor(rand() * 2) : 2 + Math.floor(rand() * (way > 0 ? 13 : 4)), a = way > 0 ? i : i + 1 - l
         b.band(shade(earth, 0.8 + rand() * 0.25), this.side(t, a, a + l, o - w / 2), this.side(t, a, a + l, o + w / 2), Y.road + low + 0.0105 + e * 0.0002)
       }
       yield
@@ -153,7 +153,7 @@ export class Venue {
     for (const s of [-1, 1]) for (let i = first; i < last; i += every) {
       if (i % 60 === 0) yield
       const a = this.side(t, i, i, s * edge(i))[0], c = this.side(t, i + every, i + every, s * edge(i + every))[0], l = Math.hypot(c[0] - a[0], c[1] - a[1]) + 0.06, yaw = Math.atan2(c[0] - a[0], c[1] - a[1]), x = (a[0] + c[0]) / 2, z = (a[1] + c[1]) / 2
-      if (other.outside(x, z) < 0.35) continue // that's the way onto the other road
+      if (t.joined((i % n) * step) && other.outside(x, z) < 0.35) continue // that's the way onto the other road
       const b = solid.put({ x, z }, yaw), k = Math.floor(i / every)
       if (bend(i % n)) { // tyres, three high, bolted together and painted
         const count = Math.max(1, Math.round(l / 1.02))

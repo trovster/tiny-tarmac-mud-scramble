@@ -1,31 +1,33 @@
-![Tiny Tarmac: Kerb Appeal. Six little sports cars fighting over a corner of a closed city street, with a coral one up on the red and white kerb.](public/assets/img/og-image.jpg)
+![Tiny Tarmac: Mud Scramble. Six little rallycross cars sliding round a dirt corner in a cloud of dust, with a lime green one covered in mud.](public/assets/img/og-image.jpg)
 
-# Tiny Tarmac: Kerb Appeal
+# Tiny Tarmac: Mud Scramble
 
-> **Park the manners.**
+> **Six into one corner won’t go.**
 
-[![Play Tiny Tarmac: Kerb Appeal](play-the-game.svg)](https://tiny-tarmac-kerb-appeal.games.trovster.com)
+[![Play Tiny Tarmac: Mud Scramble](play-the-game.svg)](https://tiny-tarmac-mud-scramble.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac/kerb-appeal/)
+[Find out more](https://games.trovster.com/tiny-tarmac/mud-scramble/)
 
-The council has shut the city for the afternoon. Six sports cars, no buses, and red and white kerbs on every corner. Put two wheels on a kerb and it fills your boost, so the tidy way round is not the quick one.
+Rallycross: short heats, half on tarmac and half on dirt, with all six cars side by side at the start and one corner between them. Mud slows you down and fills your boost, so the clean way round is not the quick one. Once a race, everybody has to take the long way home.
 
-The first of the Tiny Tarmac **Flat Out** games: racing games, set in the same small world as [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/), with no parcels and no red truck.
+One of the Tiny Tarmac **Flat Out** games, after [Kerb Appeal](https://games.trovster.com/tiny-tarmac/kerb-appeal/): racing games, set in the same small world as [Tiny Tarmac](https://games.trovster.com/tiny-tarmac/), with no parcels.
 
 ## How to play
 
-Start at the back, and finish in the top three to open the next track. **Kerbs fill the boost gauge**, and holding Boost empties it. The plain pavement only slows you down. Pull the handbrake while turning and the tail comes round.
+Finish in the top three to open the next track. **Mud fills the boost gauge**, and holding Boost empties it. Mud also sticks to the car, and water washes it off. Dirt is slippery: turn in early, and let the tail come round.
+
+**Take the joker lap once.** It's a longer way round, on the side with the yellow board, and any lap will do. Miss it, and you're last, wherever you finished.
 
 Choose a track and your rivals, then a car. Each has its own colour and its own number, from 00 to 99. Drag the turntable to turn the car round yourself.
 
 | Track | | Laps |
 | --- | --- | --- |
-| 1. High Street | Wide and friendly, in the morning | 3 |
-| 2. Market Day | Two tight left-rights, at midday | 3 |
-| 3. Embankment | Flat out beside the river, then a hairpin, at sunset | 3 |
-| 4. Cobbles | Narrow, twisty and slippery | 3 |
-| 5. Square Mile | Right angles between the towers, in the rain | 2 |
-| 6. Last Orders | A bit of everything, at night | 3 |
+| 1. Bottom Field | A wide loop round a farm, in the morning | 4 |
+| 2. Spoil Heap | Up and round the quarry, at midday | 4 |
+| 3. Pine End | Through the forest, at sunset | 4 |
+| 4. Old Airfield | Long straights and big puddles, under grey skies | 3 |
+| 5. Boggy Bottom | A marsh, in the rain | 3 |
+| 6. Saturday Night | The stadium, under the lights | 3 |
 
 Each track has three stars, for winning against three kinds of rival. A harder win earns the easier stars as well.
 
@@ -37,10 +39,10 @@ Each track has three stars, for winning against three kinds of rival. A harder w
 
 | Car | |
 | --- | --- |
-| **Duchess** | Good at everything |
-| **Pippin** | Grips and gets away well, but has a lower top speed |
-| **Cheddar** | The fastest, and the worst in corners |
-| **Sloane** | Slow to leave, with boost that lasts longer |
+| **Nettle** | A hatchback that's good at everything |
+| **Truffle** | Small and round, with the most grip on dirt and mud |
+| **Badger** | The fastest, and the worst in corners |
+| **Ferret** | A buggy that gets away quickly, but has a lower top speed |
 
 | | Keyboard | Touch |
 | --- | --- | --- |
@@ -67,4 +69,4 @@ node tests/play.mjs  # the computer races every track at every difficulty, and p
 
 `?track=5` starts a race straight away, with `&manners=3` to choose the rivals, and `?unlock` opens every track.
 
-`src/game/Tracks.ts` has the tracks: a list of corners, each with a radius. `Track.ts` turns those into a road and finds the quickest line round it. `Car.ts` is the driving, `Driver.ts` the rivals and `Race.ts` the rules, at a fixed 120 steps a second. None of those draw anything. `src/city/City.ts` builds the city round whichever track it is given, a few milliseconds at a time so that the menus stay smooth. `src/cars.ts` makes the cars, each from a handful of curves, and `Showroom.ts` draws the garage. Three.js, TypeScript and Vite; every model and sound is made in code.
+`src/game/Tracks.ts` has the tracks: a list of corners, each with a radius, then where the dirt, the mud and the joker are. `Track.ts` turns those into two roads, the main one and a second whole lap with the joker in it, and finds the quickest line round each. `Car.ts` is the driving, `Driver.ts` the rivals and `Race.ts` the rules, at a fixed 120 steps a second. None of those draw anything. `src/venue/Venue.ts` builds the place round whichever track it is given, a few milliseconds at a time so that the menus stay smooth, and `scenery.ts` fills in the farm, quarry, forest, airfield, marsh or stadium. `src/cars.ts` makes the cars and the mud on them, and `Showroom.ts` draws the garage. Three.js, TypeScript and Vite; every model and sound is made in code.

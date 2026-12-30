@@ -10,20 +10,28 @@ const POLE = 'M-35 168L-16 42'
 /** The Flat Out flag, the same on every game in the series. */
 export const FLAG = `<path d="${POLE}" stroke="#1d1e23" stroke-width="18" stroke-linecap="round"/><path d="${POLE}" stroke="#7b8594" stroke-width="7" stroke-linecap="round"/>
     <path fill="#fff" d="${cloth(0, 1, 0, 1)}"/><path fill="#1d1e23" d="${SQUARES}"/><path fill="none" stroke="#1d1e23" stroke-width="7" stroke-linejoin="round" d="${cloth(0, 1, 0, 1)}"/>`
-/** The app icon: a sports car with two wheels on the kerb, about 260 × 200 from the origin. */
-const BODY = 'M6 158q-6-26 8-36 22-12 50-14 28-30 66-30 34 0 60 32 40 4 58 18 10 10 6 30z'
+/** The app icon: a rallycross car with its nose up, in the mud, about 260 × 200 from the origin. */
+const BODY = 'M8 154q-8-24 4-38 20-12 44-14 26-32 66-32 36 0 60 34 42 4 60 20 10 10 4 30z'
+const CLODS: [x: number, y: number, r: number][] = [[-14, 150, 9], [-2, 126, 6], [-22, 128, 5], [12, 172, 10], [270, 176, 7]]
+const MUD = 'M-14 214q-10-22 12-26 14-14 34-6 18-10 38 0 22-10 44 0 24-12 46-1 20-9 40 0 24-6 34 8 20 4 14 25z'
 export const ICON = `
-  <g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"><path d="M-6 184h272v26H-6z"/><path d="${BODY}"/><circle cx="62" cy="158" r="27"/><circle cx="198" cy="158" r="27"/><path transform="translate(128 -6) scale(1.02)" d="${cloth(0, 1, 0, 1)}"/><path d="M95 40l20 80"/></g>
+  <g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"><path d="${MUD}"/><path d="${BODY}M-4 70h62v14H-4zM24 84h14v26H24z"/><circle cx="64" cy="158" r="31"/><circle cx="200" cy="158" r="31"/><path transform="translate(128 -6) scale(1.02)" d="${cloth(0, 1, 0, 1)}"/><path d="M128 40l0 80"/><path d="M64 150h136v40H64z"/></g>
   <g transform="translate(128 -6) scale(1.02)">${FLAG}</g>
   <g stroke="#1d1e23" stroke-width="8" stroke-linejoin="round">
-    <path fill="#fff" d="M-6 184h272v26H-6z"/><path fill="#d8352c" stroke="none" d="M2 188h42v18H2zM88 188h42v18H88zM174 188h42v18h-42z"/><path fill="none" d="M-6 184h272v26H-6z"/>
-    <path fill="#ff8f7a" d="${BODY}"/>
-    <path fill="#9fd0d8" d="M80 108q20-16 44-17v19zM138 91q18 2 32 19l-32 1z"/>
-    <path fill="#fff6e4" stroke-width="6" d="M232 128l18 6q4 6 2 12h-18z"/>
-    <circle cx="62" cy="158" r="27" fill="#2f3138"/><circle cx="198" cy="158" r="27" fill="#2f3138"/><circle cx="62" cy="158" r="10" fill="#f3ead6"/><circle cx="198" cy="158" r="10" fill="#f3ead6"/>
-  </g>`
-/** The title lockup: Tiny Tarmac's road-sign slabs with the Flat Out flag, and a plate for the game's name. */
-export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" aria-label="Tiny Tarmac: Kerb Appeal">
+    <path fill="#2f3138" d="M22 84h16l6 24H26z"/><path fill="#2f3138" d="M-4 68h64v15H-4z"/>
+    <path fill="#a8dc5a" d="${BODY}"/>
+    <path fill="#6b4726" stroke="none" d="M13 150q-5-12-2-20 12 2 18 10 12-10 22 2 16-12 34 0 20-10 38 2 20-14 40 0 18-10 34 0 16-6 28 4 14-8 23-2 4 4 1 8z"/>
+    <path fill="none" d="${BODY}"/>
+    <path fill="#9fd0d8" d="M78 106q18-18 44-19v20zM136 87q20 2 34 20l-34 1z"/>
+    <path fill="#fff6e4" stroke-width="6" d="M230 124l18 6q4 6 2 12h-18z"/>
+    <circle cx="64" cy="158" r="31" fill="#2f3138"/><circle cx="200" cy="158" r="31" fill="#2f3138"/><circle cx="64" cy="158" r="12" fill="#f3ead6"/><circle cx="200" cy="158" r="12" fill="#f3ead6"/>
+    <path fill="#6b4726" d="${MUD}"/>
+  </g>
+  <g fill="#6b4726" stroke="#1d1e23" stroke-width="5">${CLODS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
+/** Mud up the plate, from the bottom corners, and what flew off it. */
+const SPLASH = `<g fill="#6b4726"><path d="M182 516l8-52q14 2 16 16 10-14 20 0 6 16 18 14 14-6 22 4 20 4 26 18zM793 516l11-62q-12 6-13 20-12-6-17 8-6 12-18 10-12 0-16 10-10 2-14 14z"/><circle cx="246" cy="470" r="6"/><circle cx="782" cy="446" r="5"/></g>`
+/** The title lockup: Tiny Tarmac's road-sign slabs with the Flat Out flag, and a plate for the game's name with mud up it. */
+export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" aria-label="Tiny Tarmac: Mud Scramble">
   <g transform="rotate(-3 500 300)">
     <g fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"><path d="M78 66h432l-22 146H56zM52 200h922l-34 224H18z"/><g transform="translate(562 26)"><path d="${cloth(0, 1, 0, 1)}"/><path d="${POLE}" stroke-width="50" stroke-linecap="round"/></g><path d="M196 414h610l-14 102H182z"/></g>
     <path fill="#26272d" d="M78 66h432l-22 146H56zM52 200h922l-34 224H18z"/>
@@ -34,7 +42,8 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" ar
       <text x="58" y="364" font-size="216" fill="#fff" textLength="872" lengthAdjust="spacingAndGlyphs">TARMAC</text>
     </g>
     <g transform="translate(562 26)">${FLAG}</g>
-    <path fill="#ff8f7a" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
-    <text x="494" y="497" text-anchor="middle" ${FONT} font-size="90" fill="#26272d" textLength="520" lengthAdjust="spacingAndGlyphs">KERB APPEAL</text>
-    <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Park the manners.</text>
+    <path fill="#a8dc5a" d="M196 416h610l-14 100H182z"/>${SPLASH}
+    <path fill="none" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
+    <text x="494" y="497" text-anchor="middle" ${FONT} font-size="90" fill="#26272d" textLength="540" lengthAdjust="spacingAndGlyphs">MUD SCRAMBLE</text>
+    <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Six into one corner won’t go.</text>
   </g></svg>`
