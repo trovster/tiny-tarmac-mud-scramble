@@ -35,6 +35,8 @@ export const ICON = `
   <g fill="#6b4726" stroke="#1d1e23" stroke-width="5">${CLODS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
 /** Where they stand on the logo: the flag is in the same place on every Flat Out game, and stays inside the end of the slab under it. */
 const CAR_AT = 'translate(546 0) scale(1.04)', FLAG_AT = 'translate(860 34) scale(.95)'
+/** The tagline, and again with a narrower outline: the wide one alone leaves see-through specks inside letters like o. The words are a little closer together than usual, or there would be more between them. */
+const outlined = (text: string) => text + text.replace('stroke-width="14"', 'stroke-width="7"')
 /** The title lockup: Tiny Tarmac's road-sign slabs with the car and the Flat Out flag, and a plate for the game's name. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" aria-label="Tiny Tarmac: Mud Scramble">
   <g transform="rotate(-3 500 300)">
@@ -50,5 +52,5 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" ar
     <g transform="${CAR_AT}">${CAR}</g>
     <path fill="#a8dc5a" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M196 416h610l-14 100H182z"/>
     <text x="494" y="497" text-anchor="middle" ${FONT} font-size="90" fill="#26272d" textLength="540" lengthAdjust="spacingAndGlyphs">MUD SCRAMBLE</text>
-    <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Six into one corner won’t go.</text>
+    ${outlined(`<text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" word-spacing="-3" stroke-linejoin="round" paint-order="stroke">Six into one corner won’t go.</text>`)}
   </g></svg>`
